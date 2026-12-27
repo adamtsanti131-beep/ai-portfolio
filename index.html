@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Tsanti | AI agents and automation</title>
+<meta name="description" content="Portfolio of Adam Tsanti: a team of 18 AI agents that helps run a home-services company, with an interactive demo on invented data.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Adam Tsanti | AI agents and automation">
+<meta property="og:description" content="A team of 18 AI agents that helps run a real business. Interactive demo and 1-minute video.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adamtsanti131-beep.github.io/ai-portfolio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://adamtsanti131-beep.github.io/ai-portfolio/assets/share.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="me" href="#main">Adam Tsanti</a>
+    <nav aria-label="Page sections">
+      <a href="#demo">Demo</a>
+      <a href="#my-work">My work</a>
+      <a href="#results">Results</a>
+      <a href="#architecture">Architecture</a>
+      <a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1>I turn business problems into working AI agent systems</h1>
+      <p class="lead">I’m Adam, an AI builder. I designed and led the build of a team of 18 AI agents that helps run a home-services company. It watches ads, search, calls, leads and email, reports to the owners, and asks for approval before it changes anything live.</p>
+      <div class="cta">
+        <a class="btn primary" href="#demo">Try the demo</a>
+        <a class="btn" href="mailto:Adamtsanti131@gmail.com">Email me</a>
+      </div>
+    </div>
+    <a class="watch" id="watch" href="assets/walkthrough.mp4">
+      <img src="assets/video-poster.jpg" width="1120" height="600" alt="Demo chat: the coordinator agent asks the owner to approve a website change, then confirms it was verified">
+      <span class="watch-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Watch the 1-minute video</span>
+    </a>
+  </div>
+  <div class="did">
+    <h2>What I did</h2>
+    <ul>
+      <li><strong>Specified the system</strong> Users, agent roles, business rules and approval limits</li>
+      <li><strong>Directed the build</strong> Agents, integrations and automations, using Claude Code as my development tool</li>
+      <li><strong>Tested and fixed it</strong> In real use, from finding the cause to checking the live result</li>
+    </ul>
+  </div>
+  <dl class="facts">
+    <div><dt>Active AI agents</dt><dd>18</dd></div>
+    <div><dt>Business tasks completed*</dt><dd>2,300+</dd></div>
+    <div><dt>Scheduled jobs running</dt><dd>22</dd></div>
+    <div><dt>Custom MCP servers in use</dt><dd>8</dd></div>
+  </dl>
+  <p class="note">*Conservative estimate for 22 November to 27 December 2026. It includes questions the agents ask each other. Health checks, test runs, setup work and repeats are left out.</p>
+</section>
+
+<section class="demo-band" id="demo">
+  <div class="wrap">
+    <h2>Try it: you are the owner</h2>
+    <p class="sub">Three real workflows, simplified and replayed with invented data. Approve or reject the first one and see what happens.</p>
+    <div class="console" id="console">
+      <div class="console-bar">
+        <span class="console-name">Operations console</span>
+        <span class="demo-flag">Demo data only</span>
+      </div>
+      <div class="flows" role="group" aria-label="Choose a workflow"></div>
+      <div class="console-body">
+        <aside class="team" aria-label="Agents taking part"></aside>
+        <div class="stage">
+          <div class="stage-head">
+            <div><h3 id="flow-title"></h3><p id="flow-desc"></p></div>
+            <button class="btn small" id="replay" type="button">Replay</button>
+          </div>
+          <ol class="feed" id="feed" aria-live="polite" tabindex="0" aria-label="Workflow activity"></ol>
+        </div>
+      </div>
+      <noscript><p class="noscript">The interactive demo needs JavaScript. The video at the top shows the same workflows.</p></noscript>
+    </div>
+    <p class="note">An English re-creation of the private dashboard, made for this page. It is not connected to any live system.</p>
+  </div>
+</section>
+
+<section class="wrap" id="my-work">
+  <h2>How I work</h2>
+  <p class="sub">I act as product owner and AI builder. I decide what the system should do, direct AI coding agents to build it, and test the result until it holds up in real use.</p>
+  <dl class="skills">
+    <div><dt>System design</dt><dd>Turned the owners’ daily questions into four departments, a clear job for each agent, and written rules for what needs approval.</dd></div>
+    <div><dt>AI agents</dt><dd>One coordinator and 17 specialists, each with its own instructions, tools and limits. They can question and check each other’s findings.</dd></div>
+    <div><dt>Integrations</dt><dd>Custom MCP servers and APIs that connect ads, search data, calls, CRM and finance reports.</dd></div>
+    <div><dt>Automation</dt><dd>Daily and weekly reports, lead and inbox monitoring, website checks and follow-up on open tasks.</dd></div>
+    <div><dt>Testing</dt><dd>Changes are built on a copy, tested, approved, then checked on the live system. The previous version is saved.</dd></div>
+    <div><dt>Troubleshooting</dt><dd>Approved ad changes were not being carried out. I asked for the cause before any fix: a safety switch was still off, and nothing acted after an approval. The next approved change ran and was verified.</dd></div>
+  </dl>
+  <div class="cases">
+    <article><h3>I simplified the approval step</h3><p>The first design needed codes from an authenticator app. I replaced it with something an owner will really use: a WhatsApp reply tied to one exact change.</p></article>
+    <article><h3>I removed a finished feature</h3><p>A new lead-source tool worked, but it could override labels set by the office team. I had it rolled back, because the team’s record is more reliable.</p></article>
+  </div>
+  <p class="credit"><strong>Tools and credits:</strong> AI coding agents wrote the code under my direction, mainly Claude Code, with OpenAI Codex in earlier stages. The system runs on <a href="https://github.com/NousResearch/hermes-agent" rel="noopener">Hermes Agent</a>, an open-source agent runtime by Nous Research. The departments, MCP servers, approval step, reports, monitoring and dashboard were added in this project.</p>
+</section>
+
+<section class="wrap" id="results">
+  <h2>What has worked in real use</h2>
+  <div class="proofs">
+    <article><h3>Website releases</h3><p class="big">4 releases, 25 page files</p><p>All went live after my approval and passed the check that follows. Each took about two minutes from approval to a verified result.</p></article>
+    <article><h3>Problem tracking</h3><p class="big">90+ items closed</p><p>Each problem or open question gets an owner and a next step. It closes with a written reason: a check, a fix or an owner’s decision.</p></article>
+    <article><h3>Ad changes</h3><p class="big">1 change, start to finish</p><p>A bid target was approved in WhatsApp, applied through the API and confirmed by a separate reading.</p></article>
+  </div>
+  <p class="open"><strong>Still open:</strong> voice calls with the coordinator are built but have not passed a full real-call test. The agents still need supervision, and I have not measured an effect on revenue.</p>
+</section>
+
+<section class="report-band" id="report">
+  <div class="wrap report">
+    <div>
+      <h2>Reports a manager can act on</h2>
+      <p>The owners get a short report on most mornings and a wider one each week. My rules for it: conclusion first, figures cross-checked between systems, gaps stated openly, and no more than three decisions.</p>
+      <a class="btn" href="assets/sample-executive-report.pdf">Open a sample report (PDF)</a>
+      <p class="note">The company and the figures in the sample are invented.</p>
+    </div>
+    <a class="report-img" href="assets/sample-executive-report.pdf"><img src="assets/report.png" width="1191" height="920" loading="lazy" alt="Top of a sample weekly report: bottom line, four key figures and leads by channel"></a>
+  </div>
+</section>
+
+<section class="wrap" id="architecture">
+  <h2>How it is put together</h2>
+  <div class="two">
+    <p><strong>The problem:</strong> one customer’s story was spread over an ad platform, a call tracker, a CRM, email and a website. Knowing what happened yesterday meant opening each one and comparing by hand.</p>
+    <p><strong>The solution:</strong> the owners talk to one coordinator agent. It asks the right specialists, compares their answers and returns one conclusion. Reading data is automatic. Live changes wait for approval.</p>
+  </div>
+  <ol class="layers">
+    <li><h3>Owners</h3><p>WhatsApp, Telegram and a private web dashboard</p></li>
+    <li><h3>Coordinator agent</h3><p>Picks specialists, compares answers and follows each task until it is closed</p></li>
+    <li class="depts"><h3>Four departments</h3>
+      <div class="dept-grid">
+        <div><h4>Core</h4><p>Coordinator, department heads, business economics</p></div>
+        <div><h4>Paid ads</h4><p>Google Ads, search terms, strategy, lead quality, auditor, social</p></div>
+        <div><h4>Organic growth</h4><p>SEO lead, technical SEO, content, local strategy, publishing</p></div>
+        <div><h4>Operations</h4><p>Automations, CRM leads, calls, inbox, website checks</p></div>
+      </div>
+    </li>
+    <li><h3>MCP tools</h3><p>Custom servers for ads, search, calls and leads, finance, task dispatch and questions between agents</p></li>
+    <li class="gate"><h3>Approval gate</h3><p>One WhatsApp reply approves one exact change. If the content changes, a new approval is needed.</p></li>
+    <li><h3>Business systems</h3><p>Ad account, website, CRM, call tracking, automations, email</p></li>
+  </ol>
+  <p class="stack"><strong>Technologies:</strong> Python, TypeScript, React, SQLite, MCP, Docker, Linux, Google Ads API, Search Console and GA4 APIs, an OpenAI GPT model for the agents, and Claude Code for development. It runs on a cloud server with a shared memory of past findings and decisions, monitoring every 15 minutes, and nightly encrypted backups that were tested by restoring them.</p>
+  <details class="tbl" id="integrations">
+    <summary>See each integration and what the agents may do</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Integrations table">
+    <table>
+      <thead><tr><th scope="col">System</th><th scope="col">Used for</th><th scope="col">Access</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Google Ads</th><td>Performance, search terms, settings history</td><td><span class="tag gate">Changes need approval</span></td></tr>
+        <tr><th scope="row">Company website</th><td>Page checks, content and technical updates</td><td><span class="tag gate">Changes need approval</span></td></tr>
+        <tr><th scope="row">Gmail</th><td>Inbox scan, urgent and suspicious mail</td><td><span class="tag gate">Sending needs approval</span></td></tr>
+        <tr><th scope="row">WhatsApp</th><td>Owner chat, reports, alerts, approvals</td><td><span class="tag gate">Messages to others need approval</span></td></tr>
+        <tr><th scope="row">Monday.com CRM</th><td>Lead status and missing follow-ups</td><td><span class="tag gate">Changes need approval</span></td></tr>
+        <tr><th scope="row">Search Console, GA4, Clarity</th><td>Indexing, traffic, visitor behavior</td><td><span class="tag read">Read only</span></td></tr>
+        <tr><th scope="row">Call tracking</th><td>Matching each call to a CRM record</td><td><span class="tag read">Read only</span></td></tr>
+        <tr><th scope="row">Make.com</th><td>Checking that automations ran</td><td><span class="tag read">Read only</span></td></tr>
+        <tr><th scope="row">Claude Code</th><td>The coordinator can hand over development tasks</td><td><span class="tag read">Limited projects</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <h2>Let’s talk</h2>
+      <p>I’m looking for roles where I can build AI agents, automations and internal tools for real teams.</p>
+      <a class="btn" href="mailto:Adamtsanti131@gmail.com">Adamtsanti131@gmail.com</a>
+    </div>
+    <p class="foot-note">The business is not named, and no real customer, financial or account data appears here. All demo companies, people and figures are invented.</p>
+  </div>
+</footer>
+
+<dialog id="player" aria-label="Video walkthrough">
+  <form method="dialog"><button class="btn small" id="close-video">Close</button></form>
+  <video controls playsinline preload="none" width="1280" height="800"><source src="assets/walkthrough.mp4" type="video/mp4"></video>
+  <p>No sound, captions on screen, invented data.<span class="turn"> Turn your phone sideways for a larger picture.</span></p>
+</dialog>
+<script src="assets/demo.js"></script>
+</body>
+</html>
