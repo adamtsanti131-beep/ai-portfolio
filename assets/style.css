@@ -17,8 +17,8 @@ h3{font-size:1.1rem;font-weight:620}
 a{color:var(--brand);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--gate-line);outline-offset:3px;border-radius:4px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 14px;z-index:20}
-.skip:focus{left:12px}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:#fff;padding:10px 14px;z-index:20}
+.skip:focus{inset-inline-start:12px}
 .note{color:var(--muted);font-size:.875rem;max-width:78ch}
 .sub{color:var(--muted);max-width:66ch;margin-top:10px}
 
@@ -28,6 +28,17 @@ a{color:var(--brand);text-underline-offset:3px}
 .top nav{display:flex;gap:22px}
 .top nav a{color:var(--muted);text-decoration:none;font-size:.95rem;padding:10px 0}
 .top nav a:hover{color:var(--brand);text-decoration:underline}
+
+.lang{display:flex;align-items:center;gap:2px;margin-inline-start:auto;color:var(--muted);font-size:.92rem;flex:none}
+.top nav{margin-inline-start:auto}.top nav+.lang{margin-inline-start:0}
+.lang a{color:var(--muted);text-decoration:none;font-weight:560;min-height:44px;min-width:34px;display:inline-flex;align-items:center;justify-content:center}
+.lang a:hover{color:var(--brand);text-decoration:underline}
+.lang a[aria-current]{color:var(--brand);font-weight:680;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+/* Hebrew: Latin letters and digits stay in Geist, Hebrew uses each device's own font */
+[lang=he]{font-family:Geist,"Segoe UI","SF Hebrew","Noto Sans Hebrew",Arial,system-ui,sans-serif}
+html[lang=he] :is(h1,h2,h3,h4){letter-spacing:0}
+html[lang=he] h1{line-height:1.16;font-weight:700}
+html[lang=he] .big{letter-spacing:0}
 
 .hero{padding:56px 0 52px}
 h1{font-size:clamp(2.1rem,4.2vw,3.1rem);font-weight:680;letter-spacing:-.035em;line-height:1.08}
@@ -40,8 +51,8 @@ h1{font-size:clamp(2.1rem,4.2vw,3.1rem);font-weight:680;letter-spacing:-.035em;l
 .btn.small{min-height:44px;padding:0 14px;font-size:.9rem;flex:none}
 .hero-grid{display:grid;grid-template-columns:1fr 500px;gap:56px;align-items:center}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0 12px;border-block:1px solid var(--line)}
-.facts div{display:flex;flex-direction:column;padding:20px 20px 20px 0}
-.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column;padding-block:20px;padding-inline:0 20px}
+.facts div+div{padding-inline-start:20px;border-inline-start:1px solid var(--line)}
 .facts dt{font-size:.92rem;font-weight:560}
 .facts dd{order:-1;font-size:2.3rem;font-weight:650;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px;color:var(--brand)}
 
@@ -55,13 +66,13 @@ section{padding-block:60px}
 .console-name{font-weight:620}
 .demo-flag{font-size:.82rem;font-weight:560;color:var(--gate);background:var(--gate-bg);border-radius:6px;padding:3px 9px}
 .flows{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.flows button{font:inherit;font-size:.96rem;font-weight:540;text-align:left;background:none;border:0;border-bottom:3px solid transparent;padding:14px 20px;min-height:52px;color:var(--muted);cursor:pointer}
-.flows button+button{border-left:1px solid var(--line)}
+.flows button{font:inherit;font-size:.96rem;font-weight:540;text-align:start;background:none;border:0;border-bottom:3px solid transparent;padding:14px 20px;min-height:52px;color:var(--muted);cursor:pointer}
+.flows button+button{border-inline-start:1px solid var(--line)}
 .flows button:hover{color:var(--brand)}
 .flows button[aria-pressed=true]{color:var(--ink);background:var(--brand-soft);border-bottom-color:var(--brand)}
 .flows button:focus-visible,.feed:focus-visible{outline-offset:-3px}
 .console-body{display:grid;grid-template-columns:264px 1fr}
-.team{padding:18px 20px;border-right:1px solid var(--line);background:#FAFCFC}
+.team{padding:18px 20px;border-inline-end:1px solid var(--line);background:#FAFCFC}
 .team h4{font-size:.84rem;font-weight:600;color:var(--muted);margin:14px 0 4px}
 .team>div:first-child h4{margin-top:0}
 .team ul{list-style:none;padding:0}
@@ -112,7 +123,7 @@ section{padding-block:60px}
 .tbl{margin-top:44px}.tbl summary{font-size:1.25rem;font-weight:620;line-height:1.3;cursor:pointer;padding:8px 0}
 .table-wrap{overflow-x:auto;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:left;padding:11px 18px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.4}
+th,td{text-align:start;padding:11px 18px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.4}
 thead th{font-size:.87rem;color:var(--muted);font-weight:560}
 tbody th{font-weight:580}
 tbody tr:last-child>*{border-bottom:0}
@@ -164,22 +175,28 @@ footer{background:var(--deep);color:#fff;padding:36px 0}
 footer h2{font-size:1.6rem}footer .foot p{margin-top:8px;max-width:46ch}footer a.btn{margin-top:18px;color:var(--ink)}footer a.btn:hover{color:var(--brand)}
 dialog{width:min(1120px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 24px);border:0;border-radius:14px;padding:14px;background:var(--deep);color:#C3D5DE}
 dialog::backdrop{background:rgba(8,20,27,.8)}
-dialog form{display:flex;justify-content:flex-end;margin-bottom:10px}
+dialog form{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.vlang{display:flex;align-items:center;gap:8px;font-size:.92rem}
+.vlang [aria-pressed]{background:none;color:#fff;border-color:#5F7F8F}.vlang [aria-pressed=true]{background:#fff;color:var(--ink)}
 dialog video{display:block;width:100%;height:auto;max-height:calc(100dvh - 150px);aspect-ratio:1280/800;background:var(--deep)}
 dialog p{font-size:.88rem;margin-top:8px}.turn{display:none}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:28px}
+.projects article{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.proj-tags{color:var(--muted);font-size:.9rem}
 
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:30px}
   .did{grid-template-columns:1fr;gap:12px;margin-top:30px}
   .did ul{grid-template-columns:1fr;gap:12px}
   .facts{grid-template-columns:1fr 1fr}
-  .facts div:nth-child(3){padding-left:0;border-left:0}
+  .facts div:nth-child(3){padding-inline-start:0;border-inline-start:0}
   .facts div:nth-child(n+3){border-top:1px solid var(--line)}
   .report,.foot{grid-template-columns:1fr;gap:30px}
   .console-body{grid-template-columns:1fr}
-  .team{border-right:0;border-bottom:1px solid var(--line);padding:12px 18px;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+  .team{border-inline-end:0;border-bottom:1px solid var(--line);padding:12px 18px;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
   .team h4{margin:0;font-size:.88rem}
-  .team ul{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px 3px}
+  .team ul{display:flex;flex-wrap:wrap;gap:8px;padding-block:4px 6px;padding-inline:3px 0}
   .team li{padding:0;font-size:0;gap:0}
   .skills{grid-template-columns:1fr 1fr;gap:24px 32px}
   .layers>li{grid-template-columns:1fr;gap:6px}
@@ -190,18 +207,19 @@ dialog p{font-size:.88rem;margin-top:8px}.turn{display:none}
   .turn{display:inline}
   body{font-size:16px}
   .top nav{gap:14px}.top nav a{font-size:.88rem}.me{font-size:.95rem}
-  .top nav a[href="#architecture"],.top nav a[href="#results"]{display:none}
+  .top nav a[href="#architecture"],.top nav a[href="#results"],.top nav a[href="#demo"]{display:none}
+  .top-in{gap:12px}.vlang span{display:none}
   .hero{padding:32px 0 40px}
   section{padding-block:44px}
   .cta{margin-top:22px}.cta .btn{flex:1}
   .did{padding:18px 18px}
   .facts{margin-top:28px}
   .facts dd{font-size:1.8rem}
-  .facts div{padding:14px 10px 14px 0}.facts div+div{padding-left:14px}
+  .facts div{padding-block:14px;padding-inline:0 10px}.facts div+div{padding-inline-start:14px}
   .flows{grid-template-columns:1fr}
-  .flows button{min-height:46px;padding:10px 18px;border-bottom:0;border-left:4px solid transparent}
-  .flows button+button{border-left:4px solid transparent;border-top:1px solid var(--line)}
-  .flows button[aria-pressed=true]{border-left-color:var(--brand)}
+  .flows button{min-height:46px;padding:10px 18px;border-bottom:0;border-inline-start:4px solid transparent}
+  .flows button+button{border-inline-start:4px solid transparent;border-top:1px solid var(--line)}
+  .flows button[aria-pressed=true]{border-inline-start-color:var(--brand)}
   .stage-head,.feed{padding-inline:16px}
   .feed{height:440px}
   .ev{grid-template-columns:1fr;gap:0}
