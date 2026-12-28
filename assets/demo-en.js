@@ -25,13 +25,13 @@ window.DEMO = {
         ["13:42", "owner", "Approved this exact version."],
         ["13:42", "gate", "The approval matches the package. Upload released for one use.", []],
         ["13:43", "tech", "Uploaded. Comparing the live page with the approved file.", ["tech"]],
-        ["13:44", "site", "Independent check: the page opens, the image is correct and it loads in 2.2 seconds.", ["site"]],
-        ["13:44", "coord", { cls: "good", html: "<h5>Done and verified on the live page</h5><p>Only the approved file changed. The backup is saved, and speed will be checked again in 7 days.</p>" }, ["coord"]]
+        ["13:44", "site", "Live page check: it opens, the image is correct and it loads in 2.2 seconds.", ["site"]],
+        ["13:44", "coord", { cls: "good", html: "<h5>Done and verified on the live page</h5><p>Only the approved file changed. The backup is saved.</p>" }, ["coord"]]
       ],
       no: [
         ["13:42", "owner", "Rejected."],
         ["13:42", "gate", "Upload blocked. This package can no longer be used.", []],
-        ["13:43", "coord", { cls: "stop", html: "<h5>Nothing was changed</h5><p>The live page is as it was. Your decision is saved, so the team won't propose the same change again without new evidence.</p>" }, ["coord"]]
+        ["13:43", "coord", { cls: "stop", html: "<h5>Nothing was changed</h5><p>The live page is as it was. Your decision is saved.</p>" }, ["coord"]]
       ]
     },
     {
