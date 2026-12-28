@@ -12,7 +12,7 @@
 
   TEAM.forEach(function (d) {
     var box = document.createElement("div");
-    box.innerHTML = "<h4>" + d[0] + "</h4><ul>" + d[1].map(function (a) {
+    box.innerHTML = "<p class='dept'>" + d[0] + "</p><ul>" + d[1].map(function (a) {
       return "<li data-a='" + a[0] + "' title='" + a[1] + "'><span class='dot'></span>" + a[1] + "</li>";
     }).join("") + "</ul>";
     team.appendChild(box);
@@ -23,6 +23,19 @@
     b.addEventListener("click", function () { run(i); });
     flowsBox.appendChild(b);
   });
+
+  // Which stage each scripted step belongs to (same order as in demo-en.js / demo-he.js).
+  var AT = [
+    { steps: [0, 0, 0, 1, 1, 1, 2], yes: [2, 3, 3, 4, 4], no: [2, 2, 2] },
+    { steps: [0, 0, 1, 1, 1, 1, 1, 2, 2] },
+    { steps: [0, 0, 1, 1, 1, 2, 3, 3] }
+  ];
+  function stage(n) {
+    $("stages").querySelectorAll("li").forEach(function (li, i) {
+      li.className = i < n ? "done" : i === n ? "now" : "";
+      if (i === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+  }
 
   function light(ids) {
     team.querySelectorAll("li").forEach(function (li) {
@@ -45,7 +58,8 @@
 
   function play(steps, i) {
     if (i >= steps.length) { timer = setTimeout(function () { light([]); }, calm ? 0 : 1200); return; }
-    var li = show(steps[i]);
+    var li = show(steps[i]), f0 = FLOWS[current];
+    stage(AT[current][steps === f0.yes ? "yes" : steps === f0.no ? "no" : "steps"][i]);
     if (steps[i][2].ask) {
       var f = FLOWS[current], btns = li.querySelectorAll("button");
       var decide = function (next) {
@@ -67,6 +81,7 @@
     flowsBox.querySelectorAll("button").forEach(function (b, n) { b.setAttribute("aria-pressed", String(n === i)); });
     $("flow-title").textContent = f.title; $("flow-desc").textContent = f.desc;
     feed.innerHTML = "";
+    $("stages").innerHTML = f.stages.map(function (n) { return "<li>" + n + "</li>"; }).join("");
     team.querySelectorAll("li").forEach(function (li) { li.className = ""; });
     play(f.steps, 0);
   }
@@ -112,5 +127,13 @@
       });
       a.hash = here;
     });
+  });
+
+  // Some phones miss the jump to a section on first load (language switch, shared links).
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      var to = location.hash && document.getElementById(location.hash.slice(1));
+      if (to && window.scrollY < 2) to.scrollIntoView();
+    }, 120);
   });
 })();
