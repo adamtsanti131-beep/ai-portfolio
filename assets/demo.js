@@ -8,7 +8,7 @@
   var feed = $("feed"), team = document.querySelector(".team"), flowsBox = document.querySelector(".flows");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var timer = null, current = 0, started = false;
-  var PACE = Number(new URLSearchParams(location.search).get("pace")) || 1500;
+  var PACE = Number(new URLSearchParams(location.search).get("pace")) || 1100;
 
   TEAM.forEach(function (d) {
     var box = document.createElement("div");
@@ -95,26 +95,6 @@
       if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); if (!started) run(current); }
     }, { threshold: 0.25 }).observe($("console"));
   } else run(current);
-
-  // The video opens large on the page; without this script the link opens the file.
-  var player = $("player"), video = player.querySelector("video");
-  $("watch").addEventListener("click", function (e) {
-    if (!player.showModal) return;
-    e.preventDefault(); player.showModal(); video.play().catch(function () {});
-  });
-  // Captions in either language: switch the file and keep the place in the video.
-  player.querySelectorAll("[data-src]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (b.getAttribute("aria-pressed") === "true") return;
-      var at = video.duration ? video.currentTime / video.duration : 0;
-      player.querySelectorAll("[data-src]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-      video.src = b.dataset.src;
-      video.addEventListener("loadedmetadata", function () { video.currentTime = at * video.duration; }, { once: true });
-      video.play().catch(function () {});
-    });
-  });
-  player.addEventListener("close", function () { video.pause(); });
-  player.addEventListener("click", function (e) { if (e.target === player) player.close(); });
 
   // Language switch: remember the choice and stay in the same section.
   document.querySelectorAll(".lang a").forEach(function (a) {

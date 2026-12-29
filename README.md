@@ -1,4 +1,4 @@
-# Adam Tsanti: AI agents, analytics and automation
+# Portfolio: AI agents, analytics and automation
 
 - English: https://adamtsanti131-beep.github.io/ai-portfolio/
 - עברית: https://adamtsanti131-beep.github.io/ai-portfolio/he/
